@@ -1,0 +1,119 @@
+/* Card-only finishes. Geometry and site branding stay unchanged. */
+.gift-card{--foil-sun:#a67c36;--foil-word:#78511f;--foil-water:#78a9c2;--foil-sand:#907044;--card-edge:#b99c6b;--card-reflect-shift:0%;--card-reflect-y:0%;--card-reflect-opacity:.28}
+.gift-card[data-card-design=night]{--foil-sun:#c2a173;--foil-word:#e6edf4;--foil-water:#7da5bc;--foil-sand:#53718c;--card-edge:#647a91}
+.gift-card[data-card-design=rose]{--foil-sun:#ad776a;--foil-word:#713f4b;--foil-water:#9e646d;--foil-sand:#713f4b;--card-edge:#b48b83}
+.gift-card .extra-logo .logo-sun path{fill:var(--foil-sun)}
+.gift-card .extra-logo .logo-wordmark :is(path,polygon){fill:var(--foil-word)}
+.gift-card .extra-logo .logo-water path{fill:var(--foil-water)}
+.gift-card .extra-logo .logo-sand path{fill:var(--foil-sand)}
+/* Smooth retargeting on the outer tilt; a single transition owns the flip. */
+.gift-art{perspective:2200px}
+.gift-art .gift-drift{transform-style:preserve-3d}
+.gift-art .gift-card{perspective:none;box-shadow:none;transition:transform 420ms cubic-bezier(.23,1,.32,1)}
+.gift-art .gift-turner{transition:transform 850ms cubic-bezier(.77,0,.175,1);transform-style:preserve-3d;border-radius:12px}
+.gift-art[data-material-moving] .gift-turner,.gift-art[data-material-moving] .gift-card{will-change:transform}
+.gift-art .gift-card .gift-face{isolation:isolate;overflow:hidden;border:1px solid var(--card-edge);border-radius:12px;box-shadow:inset 0 1px 1px #ffffffa3,inset 1px 0 0 #ffffff38,inset 0 -1px 1px #00000033;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.gift-art .gift-front{transform:translateZ(1px)}
+.gift-art .gift-back{transform:rotateY(180deg) translateZ(1px)}
+/* Actual 2px side surfaces rotate with both faces; no offset shadow stripe. */
+.card-rim{position:absolute;inset:0;pointer-events:none;transform-style:preserve-3d}
+.card-rim i{display:block;position:absolute;background:var(--card-edge);backface-visibility:visible}
+.card-rim i:nth-child(1),.card-rim i:nth-child(2){left:12px;right:12px;height:2px;transform:rotateX(90deg)}
+.card-rim i:nth-child(1){top:-1px}.card-rim i:nth-child(2){bottom:-1px}
+.card-rim i:nth-child(3),.card-rim i:nth-child(4){top:12px;bottom:12px;width:2px;transform:rotateY(90deg)}
+.card-rim i:nth-child(3){left:-1px}.card-rim i:nth-child(4){right:-1px}
+.gift-art .gift-card .gift-face>div,.gift-art .gift-card .gift-face>strong{position:relative;z-index:1}
+/* Reflection follows the rendered surface normal, including during a flip. */
+/* Clear lacquer: broad softbox reflection with feathered shoulders, plus a
+   weaker secondary strip. Both move with the actual rendered card normal. */
+.gift-card {
+  --lacquer-light: #fffaf0;
+  --lacquer-shadow: #513421;
+}
+.gift-card[data-card-design="night"] {
+  --lacquer-light: #c9e3ff;
+  --lacquer-shadow: #080e19;
+}
+.gift-card[data-card-design="rose"] {
+  --lacquer-light: #fff0e9;
+  --lacquer-shadow: #673744;
+}
+.gift-art .gift-card .gift-face::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    linear-gradient(119deg, transparent 14%,
+      color-mix(in oklab, var(--lacquer-light) 78%, transparent) 34%,
+      color-mix(in oklab, var(--lacquer-light) 30%, transparent) 52%, transparent 70%),
+    radial-gradient(ellipse at 10% 0%,
+      color-mix(in oklab, var(--lacquer-light) 34%, transparent), transparent 65%),
+    linear-gradient(146deg, transparent 48%,
+      color-mix(in oklab, var(--lacquer-shadow) 26%, transparent));
+  box-shadow: inset 0 1px 1px #ffffff8c, inset 0 -2px 3px #291b2333;
+}
+.gift-art .gift-card[data-card-design="night"] .gift-face::before { opacity: .36; }
+.gift-art .gift-card .gift-face::after{content:'';position:absolute;inset:-75%;z-index:2;pointer-events:none;background:linear-gradient(116deg,transparent 29%,#ffffff00 35%,#ffffff0a 39%,#ffffff30 43%,#ffffff8a 47%,#ffffffbf 50%,#ffffff85 53%,#ffffff2b 57%,#ffffff08 61%,transparent 67%),linear-gradient(116deg,transparent 56%,#ffffff00 65%,#ffffff30 69%,#ffffff12 72%,transparent 78%);transform:translate(var(--card-reflect-shift),var(--card-reflect-y));opacity:var(--card-reflect-opacity);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.certificate-builder .gift-art::before{content:none}
+.gift-art .card-ground-shadow{position:absolute;left:12%;right:12%;bottom:65px;height:42px;border-radius:50%;background:radial-gradient(ellipse,#28190e9c,transparent 70%);filter:blur(10px);pointer-events:none;z-index:0;opacity:.66;transform-origin:center}
+.certificate-builder .gift-drift{z-index:1}
+.gift-art .card-turn,.gift-art .motion-toggle{z-index:4}
+@media(prefers-reduced-motion:reduce){.gift-art .gift-turner,.gift-art .gift-card{transition:none!important}.gift-art .gift-card .gift-face::before,.gift-art .gift-card .gift-face::after{transform:none}}
+.gift-client{font-size:14px;line-height:1.35}.gift-back-label{display:block;text-transform:none}.gift-client h3{margin:6px 0}.gift-client-rules small{text-transform:none}.gift-client-rules{gap:7px}
+@media(max-width:450px){.certificate-builder .gift-card{height:290px;min-height:290px}.certificate-builder .builder-preview .gift-art{min-height:410px}}
+
+/* One quiet, framed control shared by the front and back. */
+.gift-art .card-turn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 18px;border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);border-radius:16px;background:var(--paper);color:var(--ink);font:600 14px/1.4 Manrope,sans-serif;box-shadow:inset 0 1px 0 #ffffff70,0 4px 12px #241b1414;outline:none;transition:background-color 180ms,border-color 180ms,box-shadow 180ms}
+.gift-art .card-turn::before,.gift-art .card-turn::after{display:none}
+.gift-art .card-turn svg{width:18px;height:18px;flex:none}
+.gift-art .card-turn:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.gift-art .card-turn:active{box-shadow:inset 0 2px 5px #241b1420}
+@media(hover:hover){.gift-art .card-turn:hover{border-color:var(--ink);background:color-mix(in srgb,var(--paper) 94%,var(--ink));box-shadow:inset 0 1px 0 #ffffff70,0 6px 16px #241b1424}}
+
+/* Cool lacquer on midnight; wide gradual highlights avoid an opaque stripe. */
+.gift-art .gift-card[data-card-design=night] .gift-face::after{background:linear-gradient(116deg,transparent 25%,#d8eaff00 32%,#d8eaff08 38%,#d8eaff24 43%,#e5f1ff58 48%,#edf6ff75 51%,#d8eaff40 55%,#d8eaff14 61%,#d8eaff00 69%,transparent 75%),linear-gradient(116deg,transparent 57%,#d8eaff00 65%,#d8eaff22 70%,#d8eaff0c 74%,transparent 81%)}
+/* v60.3 — certificate geometry is invariant at every breakpoint. */
+html body .gift-art .gift-card,html body .certificate-builder .gift-card,html body .gift-story .gift-card{height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:1.586!important;flex-shrink:0;box-sizing:border-box}
+
+@media (hover: none) and (pointer: coarse) {
+  .gift-art .gift-card .gift-face::after { content: none; }
+}
+
+/* Mobile builder: a softly lit display behind the live certificate. */
+@media (max-width: 800px) and (pointer: coarse) {
+  html body .certificate-builder .builder-preview .gift-art {
+    background:
+      radial-gradient(ellipse at 32% 17%, #ffe5b47d, transparent 61%),
+      radial-gradient(ellipse at 53% 76%, #27170b4a, transparent 40%),
+      linear-gradient(140deg, #99724f, #c6a47d 51%, #805b40);
+  }
+  .certificate-builder .builder-preview .gift-card .gift-face::before {
+    box-shadow: inset 0 1px 1px #fff9ebc7, inset 0 -2px 3px #291b2333;
+  }
+}
+@media (max-width: 800px) and (pointer: coarse) and (prefers-reduced-motion: no-preference) {
+  .certificate-builder .certificate-preview-lit .gift-card .gift-face::after {
+    content: '';
+    inset: 0;
+    background: linear-gradient(112deg, transparent 15%, #fff3da2c 40%, #fff9ec55 49%, #fff3da20 58%, transparent 82%);
+    opacity: 0;
+    animation: certificate-preview-sheen 2.8s ease-in-out both;
+  }
+}
+@keyframes certificate-preview-sheen {
+  0% { opacity: 0; transform: translateX(-95%); }
+  31%, 67% { opacity: .48; }
+  100% { opacity: 0; transform: translateX(95%); }
+}
+
+.gift-art .card-turn[data-turn-card] {
+  touch-action: manipulation;
+  inline-size: min(11.5rem, 85%);
+  white-space: nowrap;
+}
+@media (any-pointer: coarse) {
+  html .gift-art .card-turn[data-turn-card] { min-block-size: 44px; }
+}

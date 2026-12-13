@@ -1,0 +1,4 @@
+/* Individual muted gold grains. No glow, blur, bright head or cursor replacement. */
+.gold-cursor-layer{position:fixed;inset:0;z-index:1000;overflow:hidden;pointer-events:none!important;contain:strict;user-select:none}
+.gold-cursor-layer>.gold-cursor-grain{position:absolute;left:0;top:0;display:block;border-radius:40%;pointer-events:none!important;opacity:0;transform:translate3d(-10px,-10px,0)}
+@media(prefers-reduced-motion:reduce){.gold-cursor-layer{display:none}}

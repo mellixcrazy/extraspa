@@ -1,0 +1,31 @@
+/* Certificate branches share the existing bronze, paper and gold materials. */
+.certificate-branch{padding-bottom:48px}.certificate-kind-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:12px 0 24px}.certificate-kind{position:relative;display:flex;flex-direction:column;align-items:flex-start;padding:36px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(145deg,#fff8e647,#d7b16b12);color:var(--ink);text-decoration:none;transition:transform 220ms var(--ease-out),border-color 220ms var(--ease-out),box-shadow 220ms var(--ease-out)}.certificate-kind h2{font-size:clamp(32px,3.5vw,48px);line-height:1.15;margin:12px 0 20px;letter-spacing:-.03em}.certificate-kind>p:not(.builder-eyebrow){font-size:18px;line-height:1.65;max-width:34ch;margin:0 0 32px}.certificate-kind>strong{display:flex;align-items:center;justify-content:space-between;width:100%;gap:24px;margin-top:auto;font-size:18px}.kind-symbol{margin-bottom:30px;color:#ad7e2c}.certificate-kind .kind-symbol svg{width:38px;height:38px}html .certificate-branch a.certificate-kind-service,html .certificate-branch a.certificate-kind-service:is(:hover,:focus-visible,:active,:visited){background:linear-gradient(140deg,#473425,#2d221c);color:#f5e8d3;border-color:#a9844b}.certificate-kind-service .builder-eyebrow{color:#ddbf87}.certificate-kind-service .kind-symbol{color:#e7c477}.certificate-kind:focus-visible{outline:3px solid #b88732;outline-offset:4px}
+.service-picker{display:grid;gap:8px;max-height:400px;overflow-y:auto;padding:3px 6px 3px 3px;overscroll-behavior:contain;scrollbar-color:#ab8758 transparent;scrollbar-width:thin}.service-pick{display:flex;align-items:center;gap:16px;text-align:left;padding:12px;border:1px solid var(--line);border-radius:16px;background:transparent;color:var(--ink);width:100%;cursor:pointer}.service-pick>span:nth-child(2){display:grid;gap:6px;flex:1}.service-pick strong{font-size:16px;line-height:1.45;font-weight:600}.service-pick span span{font-size:15px;color:var(--muted)}.service-pick img{width:68px;height:68px;object-fit:cover;flex:none;border-radius:12px!important}.service-pick>span:last-child{color:#a77a30}.service-pick:focus-visible{outline:2px solid #b88732;outline-offset:0}.service-selected{display:flex;gap:20px;align-items:center;margin:24px 0;padding:18px;border:1px solid var(--line);border-radius:20px}.service-selected img{flex:none;width:104px;height:104px;object-fit:cover;border-radius:14px!important}.service-selected h3{font-size:20px;line-height:1.4;margin:0 0 8px}.service-selected p{font-size:20px!important;margin:0 0 8px!important}.service-selected a{font-size:15px;text-underline-offset:4px}.builder-panel select{display:block;width:100%;max-width:100%;min-height:52px;border:1px solid var(--line);border-radius:12px;padding:12px 32px 12px 14px;font:inherit;background:var(--paper);color:var(--ink);margin:10px 0 20px}.builder-panel select:focus-visible{outline:2px solid #b88732;outline-offset:2px}.builder-panel .text-link{margin:12px 0 20px}.gift-service-name{font-size:clamp(11px,1.1vw,17px)!important;line-height:1.4!important;margin-top:10px!important;overflow-wrap:anywhere}.gift-service-name:empty{display:none}
+@media(hover:hover) and (pointer:fine){.certificate-kind:hover{transform:translateY(-3px);border-color:#b58b49;box-shadow:0 12px 36px #68431e14}.service-pick:hover{background:#b58b4912;border-color:#b58b49}}
+@media(max-width:700px){.certificate-kind-grid{grid-template-columns:1fr;gap:16px}.certificate-kind{padding:26px}.certificate-kind>p:not(.builder-eyebrow){font-size:17px;margin-bottom:24px}.kind-symbol{margin-bottom:20px}.service-selected{gap:14px;padding:14px}.service-selected img{width:76px;height:88px}.service-selected h3{font-size:18px}.service-picker{max-height:380px}.builder-panel select{font-size:16px}.service-pick{gap:12px;padding:10px}}
+@media(prefers-reduced-motion:reduce){.certificate-kind{transition:none}.certificate-kind:hover{transform:none}}
+@media(max-width:800px){.builder-steps{display:flex;overflow-x:auto;scrollbar-width:thin;overscroll-behavior-x:contain}.builder-steps li{flex:0 0 auto}.builder-steps strong{display:block;font-size:13px;white-space:nowrap}.builder-steps button{padding:14px 12px;min-height:52px}}
+.builder-panel button[data-builder-change-service]{appearance:none;display:inline-flex;align-items:center;padding:7px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;color:var(--ink);font:500 16px/1.5 var(--sans);cursor:pointer;transition:color 180ms var(--ease-out),border-color 180ms var(--ease-out)}
+.builder-panel button[data-builder-change-service]:hover{color:#9a6c25;border-color:#a87e35}.builder-panel button[data-builder-change-service]:focus-visible{outline:2px solid #b88732;outline-offset:4px}
+
+/* v62.8 — tonal satin light travels through the two branch titles. */
+html body .certificate-kind h2{--kind-ink:#3d2d23;--kind-sheen:#705940;color:var(--kind-ink);width:fit-content;max-width:100%}
+html body .certificate-kind-service h2{--kind-ink:#f5e8d3;--kind-sheen:#fff;color:var(--kind-ink)}
+@supports ((background-clip:text) or (-webkit-background-clip:text)){
+ html body .certificate-kind h2{
+  background-image:linear-gradient(110deg,var(--kind-ink) 38%,var(--kind-sheen) 49%,var(--kind-ink) 60%);
+  background-size:260% 100%;background-repeat:no-repeat;background-position:100% 50%;
+  background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+ }
+ @supports (background:linear-gradient(110deg in oklab,#000,#fff)){
+  html body .certificate-kind h2{background-image:linear-gradient(110deg in oklab,var(--kind-ink) 38%,var(--kind-sheen) 49%,var(--kind-ink) 60%)}
+ }
+ @media(prefers-reduced-motion:no-preference){
+  html body .certificate-kind h2{animation:certificate-title-satin 6s cubic-bezier(.4,0,.2,1) infinite}
+  @keyframes certificate-title-satin{0%,15%{background-position:100% 50%}75%,100%{background-position:0% 50%}}
+ }
+}
+@media(prefers-reduced-motion:reduce),(forced-colors:active){
+ html body .certificate-kind h2{animation:none;background:none;color:var(--kind-ink);-webkit-text-fill-color:currentColor}
+}
+@media(forced-colors:active){html body .certificate-kind h2{color:LinkText}}

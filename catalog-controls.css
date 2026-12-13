@@ -1,0 +1,85 @@
+/* Tonal sand/bronze controls share the page material instead of white boxes. */
+.source-catalog-controls{gap:18px;padding:26px 0 28px}
+.source-catalog-controls label{gap:10px;letter-spacing:.01em}
+html:root .source-catalog-controls :is(input,select){background-color:color-mix(in srgb,var(--paper) 90%,#b28b4b);border:1px solid color-mix(in srgb,var(--outline,var(--line)) 65%,transparent);border-radius:12px;min-height:58px;padding:15px 18px;color:var(--ink);box-shadow:inset 0 1px 0 #ffffff18,0 2px 5px #3a261005;transition:background-color var(--motion-fast) var(--ease-out),border-color var(--motion-fast) var(--ease-out),box-shadow var(--motion-fast) var(--ease-out);outline:none}
+html:root .source-catalog-controls input::placeholder{color:var(--muted);opacity:1}
+html:root .source-catalog-controls input[type=search]{padding-left:46px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23826943' stroke-width='1.7' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='m16 16 4 4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-size:19px;background-position:17px center}
+html:root .source-catalog-controls select{appearance:none;padding-right:44px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23826943' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-size:18px;background-position:right 16px center;cursor:pointer}
+html[data-palette=noir] .source-catalog-controls{--filter-icon-tone:#d5b475}
+html:root .source-catalog-controls select option{background:var(--paper);color:var(--ink)}
+@media(hover:hover) and (pointer:fine){html:root .source-catalog-controls :is(input,select):hover{background-color:color-mix(in srgb,var(--paper) 85%,#b28b4b);border-color:#b18a47}}
+html:root .source-catalog-controls :is(input,select):focus-visible{border-color:#b18a47;box-shadow:0 0 0 3px #b18a4729,inset 0 1px 0 #ffffff18;outline:2px solid #b18a47;outline-offset:2px}
+html:root .source-catalog-controls select:has(option:checked:not([value=all]):not([value=recommended])){border-color:#b18a47;background-color:color-mix(in srgb,var(--paper) 84%,#b28b4b)}
+@media(max-width:700px){.source-catalog-controls{gap:18px 12px}html:root .source-catalog-controls :is(input,select){min-height:54px;font-size:16px;padding-top:13px;padding-bottom:13px}}
+@media(prefers-reduced-motion:reduce){html:root .source-catalog-controls :is(input,select){transition:none}}
+
+/* A single warm filter surface, with clear hierarchy and selection feedback. */
+html:root .source-catalog-controls{position:relative;isolation:isolate;padding:24px;gap:20px 14px;margin:22px 0 28px;border:1px solid color-mix(in srgb,var(--outline) 50%,transparent);border-radius:22px;background:linear-gradient(120deg,#d6ac5920,transparent 44%),color-mix(in srgb,var(--paper) 96%,#b28b4b);box-shadow:inset 0 1px 0 #ffffff24,0 12px 30px #37270d06}
+.filter-bar-head{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:15px;border-bottom:1px solid var(--line)}
+.filter-bar-head>span{display:inline-flex;align-items:center;gap:10px;font-size:15px;font-weight:600;color:var(--ink)}
+.filter-bar-head .ui-icon{color:#a77b32;width:18px;height:18px}
+.filter-reset{border:0;background:transparent;padding:8px 0 8px 12px;min-height:36px;color:var(--ink);font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.filter-reset:disabled{opacity:.45;cursor:default;text-decoration:none}
+.filter-field,.filter-search{position:relative;min-width:0;display:flex;flex-direction:column;gap:10px}
+.filter-label{font-size:13px;font-weight:500;color:var(--muted);letter-spacing:.02em}
+html:root .source-catalog-controls label{font-size:13px;font-weight:500}
+.filter-trigger{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:58px;padding:14px 16px;border:1px solid color-mix(in srgb,var(--outline) 55%,transparent);border-radius:11px;background:color-mix(in srgb,var(--paper) 96%,#b28b4b);color:var(--ink);font:500 15px/1.45 var(--sans);text-align:left;box-shadow:inset 0 1px 0 #ffffff20;transition:background-color var(--motion-fast) var(--ease-out),border-color var(--motion-fast) var(--ease-out)}
+.filter-trigger:after{content:'';position:absolute;inset:-40%;z-index:-1;pointer-events:none;background:linear-gradient(110deg,transparent 36%,#f4d38b20 50%,transparent 64%);transform:translateX(-70%);opacity:0;transition:transform 400ms var(--ease-out),opacity var(--motion-ui) var(--ease-out)}
+.filter-value{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.filter-trigger>.ui-icon{flex:none;color:var(--muted);width:17px;height:17px;transition:transform var(--motion-ui) var(--ease-out)}
+.filter-field.is-open .filter-trigger>.ui-icon{transform:rotate(180deg)}
+.filter-field.is-open .filter-trigger,.filter-field.is-chosen .filter-trigger{border-color:#ae8848;background:color-mix(in srgb,var(--paper) 88%,#b28b4b)}
+.filter-trigger:focus-visible,.filter-chip:focus-visible,.filter-reset:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+html:root .source-catalog-controls .filter-search input{background-color:color-mix(in srgb,var(--paper) 96%,#b28b4b);font-size:15px}
+.filter-chips{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding-top:2px}
+.filter-chip{display:inline-flex;align-items:center;gap:10px;min-height:36px;max-width:100%;padding:8px 12px;border:1px solid color-mix(in srgb,var(--outline) 60%,transparent);border-radius:999px;background:color-mix(in srgb,var(--paper) 87%,#b28b4b);color:var(--ink);font:500 12px/1.45 var(--sans);overflow-wrap:anywhere;text-align:left}
+.filter-chip>.ui-icon{width:13px;height:13px;flex:none;transition:transform var(--motion-fast) var(--ease-out)}
+.filter-popover{position:fixed;inset:auto;margin:0;padding:7px;border:1px solid color-mix(in srgb,var(--outline) 75%,transparent);border-radius:14px;background:color-mix(in srgb,var(--paper) 96%,#b28b4b);color:var(--ink);box-shadow:0 18px 45px #21170f26,inset 0 1px 0 #ffffff26;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--outline) transparent}
+.filter-popover::backdrop{background:transparent}
+.filter-option{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:44px;width:100%;padding:11px 12px;border:0;border-radius:8px;background:transparent;color:var(--ink);text-align:left;font:400 14px/1.5 var(--sans);transition:background-color var(--motion-fast) var(--ease-out)}
+.filter-option>.ui-icon{width:16px;height:16px;flex:none;opacity:0;transform:scale(.8);color:var(--ink);transition:opacity var(--motion-fast) var(--ease-out),transform var(--motion-fast) var(--ease-out)}
+.filter-option[aria-selected=true]{background:color-mix(in srgb,var(--paper) 82%,#b28b4b);font-weight:600}
+.filter-option[aria-selected=true]>.ui-icon{opacity:1;transform:scale(1)}
+.filter-option:focus-visible{outline:2px solid var(--ink);outline-offset:-2px;background:color-mix(in srgb,var(--paper) 88%,#b28b4b)}
+.filter-trigger{display:none}
+@media(min-width:768px) and (hover:hover) and (pointer:fine){.filter-trigger{display:flex}.filter-native{display:none}}
+@media(hover:hover) and (pointer:fine){.filter-trigger:hover{border-color:#ae8848}.filter-trigger:hover:after{transform:translateX(70%);opacity:1}.filter-option:hover{background:color-mix(in srgb,var(--paper) 88%,#b28b4b)}.filter-chip:hover>.ui-icon{transform:rotate(90deg)}}
+@media(max-width:767px){html:root .source-catalog-controls{padding:18px 15px;border-radius:17px;gap:18px 12px}.filter-search{grid-column:1/-1}.filter-field:last-of-type{grid-column:1/-1}.filter-bar-head>span{font-size:14px}html:root .source-catalog-controls .filter-native{font-size:16px}.filter-chips{gap:7px}}
+@media(prefers-reduced-motion:reduce){.filter-trigger:before,.filter-trigger:after,.filter-trigger>.ui-icon,.filter-option,.filter-option>.ui-icon,.filter-chip>.ui-icon{transition:none}.filter-trigger:after{display:none}}
+
+@media(max-width:440px){.source-catalog-controls .filter-field{grid-column:1/-1}html:root .source-catalog-controls .filter-search input{font-size:16px}}
+
+/* One program search in the sidebar; this bar owns only catalog filters. */
+html:root .source-catalog-controls{grid-template-columns:repeat(4,minmax(0,1fr))}
+.source-catalog-controls>label:first-child{grid-column:auto}
+@media(max-width:900px){html:root .source-catalog-controls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:767px){.source-catalog-controls .filter-field:last-of-type{grid-column:auto}}
+@media(max-width:440px){html:root .source-catalog-controls{grid-template-columns:1fr}}
+/* v60 — compact bronze console, tonal fields and clear active filters. */
+html:root .source-catalog-controls{padding:0 24px 24px;gap:22px 16px;border:1px solid #aa8c5f66;border-radius:24px;background:linear-gradient(120deg,#ead7b818,transparent 60%),var(--paper);box-shadow:0 8px 28px #35241808,inset 0 1px #fff7df44}
+html .source-catalog-controls .filter-bar-head{margin:0 -24px;padding:18px 24px;border:0;border-radius:23px 23px 0 0;background:linear-gradient(115deg,#49392a,#32271f);color:#f5e7cf;gap:16px}
+html .filter-bar-head>span{color:#f5e7cf;font-size:16px;gap:12px;flex-wrap:wrap}
+html .filter-bar-head .ui-icon{color:#dfbc77;width:20px;height:20px}
+.filter-bar-head .filter-summary{font-size:12px;font-weight:400;letter-spacing:.02em;color:#dcc8a7;padding:5px 10px;border-radius:999px;background:#f6dc9b0d;border:1px solid #d8ba7626}
+html .filter-bar-head .filter-reset{font-size:12px;padding:8px 13px;color:#f2dab0;border:1px solid #d8b87655;border-radius:999px;min-height:36px;text-decoration:none;white-space:nowrap}
+html .filter-bar-head .filter-reset:disabled{opacity:.35}
+html .source-catalog-controls .filter-label{font-size:12px;letter-spacing:.045em;color:var(--muted)}
+html .source-catalog-controls .filter-trigger{min-height:56px;padding:14px 15px;border-radius:14px;background:color-mix(in srgb,var(--paper) 75%,var(--white));border:1px solid #ae8c565c;box-shadow:inset 0 1px #fff4de66;color:var(--ink);font-size:15px}
+html .source-catalog-controls .filter-trigger::before{display:none}
+html .source-catalog-controls .filter-trigger::after{background:linear-gradient(110deg,transparent 36%,#e8c27a20 50%,transparent 64%)}
+html .source-catalog-controls .filter-field.is-open .filter-trigger,html .source-catalog-controls .filter-field.is-chosen .filter-trigger{border-color:#b78b46;background:color-mix(in srgb,var(--paper) 88%,#d6af69)}
+html .source-catalog-controls .filter-trigger:focus-visible{outline:2px solid #9d763a;outline-offset:3px}
+html .filter-popover{border-radius:18px;padding:8px;border:1px solid #b3956199;box-shadow:0 16px 40px #2c1b1333,inset 0 1px #fff2d644;background:var(--paper)}
+html .filter-option{min-height:46px;border-radius:10px;padding:11px 13px;font-size:14px}
+html .filter-option[aria-selected=true]{background:#cda85f22;color:var(--ink)}
+html .filter-option:focus-visible{outline:1px solid #ac8547;outline-offset:-1px;background:#cda85f18}
+html .filter-option>.ui-icon{color:#98702f}
+html .source-catalog-controls .filter-chips{gap:9px;margin:0;padding-top:0}
+html .source-catalog-controls .filter-chip{border-color:#b08a4b55;background:#d1ae641a;padding:8px 12px;font-size:12px}
+@media(max-width:767px){html:root .source-catalog-controls{padding:0 16px 18px;gap:18px 12px}html .source-catalog-controls .filter-bar-head{margin:0 -16px;padding:16px;align-items:flex-start}html .filter-bar-head>span{font-size:14px;gap:8px}.filter-bar-head .filter-summary{font-size:11px}}
+@media(max-width:380px){html .filter-bar-head>span{max-width:175px}.filter-bar-head .filter-summary{margin-left:28px}}
+/* Count is visible in the console header; retain original live region for accessibility. */
+.source-catalog #content-count{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* v61.4 — no decorative underline on any shared picker. */
+.filter-trigger::before{content:none}

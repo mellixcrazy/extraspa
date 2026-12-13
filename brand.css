@@ -1,0 +1,34 @@
+/* Full original mark. Shared gold wordmark with contrast-aware finishes. */
+.extra-logo{display:block;width:100%;height:100%;overflow:visible}
+.header .brand,.footer .footer-brand,.studio-header .studio-brand,.gift-brand{display:flex;align-items:center;justify-content:center;background:transparent;border-radius:0;flex-shrink:0}
+.header{height:152px}
+.header .brand{width:138px;height:138px;min-width:138px;padding:8px;gap:0}
+.footer .footer-brand{width:172px;height:172px;padding:12px}
+.gift-card .gift-brand{width:84px;height:84px;padding:5px;margin-bottom:12px;align-self:flex-start}
+.gift-art .gift-card{min-height:270px;aspect-ratio:auto}
+.studio-header .studio-brand{width:116px;height:116px;padding:8px}
+/* The contour flows in place; all shapes share one phase and period. */
+.extra-logo .logo-flow{animation-duration:8000ms;animation-timing-function:linear;animation-iteration-count:infinite;animation-play-state:paused}
+.extra-logo.is-logo-visible .logo-flow{animation-play-state:running}
+html.logo-page-hidden .extra-logo .logo-flow{animation-play-state:paused}
+.brand:active .extra-logo,.footer-brand:active .extra-logo,.studio-brand:active .extra-logo{opacity:.82}
+@media(max-width:1100px) and (min-width:801px){.header{gap:18px}.header nav{gap:16px}.header-phone{display:none}}
+@media(max-width:800px){.header{height:118px}.header .brand{width:104px;height:104px;min-width:104px;padding:6px}.header nav{top:117px}.footer .footer-brand{width:154px;height:154px}.studio-header .studio-brand{width:100px;height:100px}}
+@media(max-width:600px){.header{height:112px}.header .brand{width:100px;height:100px;min-width:100px}.header nav{top:111px}.gift-card .gift-brand{width:76px;height:76px}.studio-header .studio-brand{width:86px;height:86px}}
+@media(prefers-reduced-motion:reduce){.extra-logo .logo-flow{animation:none!important}}
+
+/* Shared metallic gold: only the lettering, with a soft sweep clipped to glyphs. */
+.extra-logo{--gold-deep:#8c5508;--gold-mid:#bd8b12;--gold-light:#f1cd59}
+html[data-palette=noir] .extra-logo,.footer .extra-logo{--gold-deep:#bb8215;--gold-mid:#edbd35;--gold-light:#fff0a6}
+.gift-card .extra-logo{--gold-deep:#8c5508;--gold-mid:#bd8b12;--gold-light:#f1cd59}
+.gift-card[data-card-design=night] .extra-logo{--gold-deep:#bb8215;--gold-mid:#edbd35;--gold-light:#fff0a6}
+.extra-logo .logo-wordmark :is(path,polygon){fill:var(--logo-gold-paint,#bd8b12)!important;stroke:var(--logo-gold-paint,#bd8b12);stroke-width:2.2;stroke-linejoin:round;paint-order:stroke fill}
+.extra-logo .gold-stop-deep{stop-color:var(--gold-deep)}
+.extra-logo .gold-stop-mid{stop-color:var(--gold-mid)}
+.extra-logo .gold-stop-light{stop-color:var(--gold-light)}
+.logo-gold-sheen{pointer-events:none}
+.logo-gold-sheen rect{transform-box:fill-box;animation:logo-gold-sweep 8s linear infinite;animation-play-state:paused}
+.extra-logo.is-logo-visible .logo-gold-sheen rect{animation-play-state:running}
+html.logo-page-hidden .logo-gold-sheen rect,.gift-face[aria-hidden=true] .logo-gold-sheen rect{animation-play-state:paused}
+@keyframes logo-gold-sweep{0%,8%{transform:translateX(0)}72%,100%{transform:translateX(260%)}}
+@media(prefers-reduced-motion:reduce){.logo-gold-sheen{display:none}.logo-gold-sheen rect{animation:none!important}}

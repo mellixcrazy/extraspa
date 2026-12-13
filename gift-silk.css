@@ -1,0 +1,27 @@
+/* Gold silk: three fine, coherent ribbons behind the physical certificate. */
+.gift-story .gift-art{background:radial-gradient(ellipse at 50% 36%,#c4a981,#ab8b65 62%,#8e7155);overflow:hidden}
+.gift-story .gift-drift{position:relative;z-index:2}
+.gift-silk{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;contain:paint;opacity:.85}
+.gift-silk:before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 58%,#f6dda348,transparent 65%)}
+.silk-ribbon{position:absolute;inset:-8%;transform-origin:center;animation:silk-flow 16s ease-in-out infinite alternate;animation-play-state:paused}
+.silk-ribbon svg{width:100%;height:100%;overflow:visible}
+.silk-ribbon-1{inset:-12%;transform:rotate(160deg) translateY(-14%);opacity:.7;animation-name:silk-return;animation-duration:19s}
+.silk-ribbon-2{inset:-15%;transform:rotate(-24deg) translateY(28%);opacity:.55;animation-name:silk-under;animation-duration:21s}
+.gift-silk.is-visible .silk-ribbon{animation-play-state:running}
+@keyframes silk-flow{from{transform:translate(-3%,5%) rotate(-8deg)}to{transform:translate(4%,-6%) rotate(3deg)}}
+@keyframes silk-return{from{transform:rotate(160deg) translate(-2%,-12%)}to{transform:rotate(168deg) translate(3%,-22%)}}
+@keyframes silk-under{from{transform:rotate(-24deg) translate(-3%,28%)}to{transform:rotate(-17deg) translate(4%,18%)}}
+html .gift-story .gift-copy{background:linear-gradient(145deg,#3d2d23,#2a211c);gap:0}
+html .gift-story .gift-copy h2{margin:0 0 32px;line-height:1.12}
+html .gift-story .gift-copy .gift-gold-fill{background:radial-gradient(ellipse at 8% 18%,#b68b4938,transparent 65%),linear-gradient(145deg,#60472d,#423020);opacity:.65}
+html .gift-story .gift-copy .btn{position:relative;isolation:isolate;overflow:hidden;min-height:60px;border:1px solid #ead09b;border-radius:999px;padding:18px 30px;gap:0;background:linear-gradient(115deg,#cba765,#f1d8a0 48%,#d7b375);color:#302317;font-weight:700;font-size:16px;line-height:1.4;box-shadow:inset 0 1px 0 #fff3cf,0 8px 24px #160e0830;transition:transform 200ms cubic-bezier(.23,1,.32,1)}
+html .gift-story .gift-copy .btn:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 20%,#fff8df9c 48%,transparent 75%);transform:translateX(-110%);transition:transform 650ms cubic-bezier(.23,1,.32,1)}
+html .gift-story .gift-copy .btn svg{display:none}
+html .gift-story .gift-copy .btn:focus-visible{outline:2px solid #fff1c8;outline-offset:5px}
+html .gift-story .gift-copy .btn:active{transform:translateY(1px)}
+html .gift-art .card-turn{border-radius:999px;padding:12px 22px;border-color:#d8bf92;background:#f0e4cd;color:#493322}
+html .gift-art .card-turn:focus-visible{outline:2px solid #493322;outline-offset:4px}
+html .gift-story .gift-copy .small{color:#e7d7bd;line-height:1.6}
+@media(hover:hover) and (pointer:fine){html .gift-story .gift-copy .btn:hover{transform:translateY(-2px)}html .gift-story .gift-copy .btn:hover:before{transform:translateX(110%)}}
+@media(max-width:1099px),(max-height:699px){.silk-ribbon{animation:none}.gift-silk{opacity:.6}html .gift-story .gift-copy h2{margin-bottom:24px}}
+@media(prefers-reduced-motion:reduce){.gift-silk{display:none}html .gift-story .gift-copy .btn,html .gift-story .gift-copy .btn:before{transition:none}html .gift-story .gift-copy .btn:hover{transform:none}}

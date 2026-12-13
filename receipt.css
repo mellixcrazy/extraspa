@@ -1,0 +1,37 @@
+/* Native dialog retains focus trapping, Escape and accessible cart actions. */
+#cart-dialog{width:580px;max-width:calc(100vw - 24px);max-height:calc(100dvh - 32px);padding:0;border:0;background:transparent;color:#3d2c22;box-shadow:none;overflow:visible;opacity:1;transform:none!important}
+#cart-dialog::backdrop{background:rgb(22 16 12 / .72);transition:background-color .2s,display .2s,overlay .2s;transition-behavior:allow-discrete}
+#cart-dialog .receipt-printer{position:relative;z-index:2;display:flex;align-items:center;gap:12px;min-height:66px;padding:10px 18px 18px;border:1px solid #a98a55;border-radius:20px 20px 13px 13px;background:linear-gradient(160deg,#594631,#30251c 70%);box-shadow:0 10px 25px #180e0c55,inset 0 1px #f7dfa74d}
+.receipt-printer::after{content:"";position:absolute;left:19px;right:19px;bottom:8px;height:6px;border-radius:9px;background:#160f0c;box-shadow:0 1px #d9ba754d}
+.receipt-printer-brand{font-size:12px;letter-spacing:.22em;color:#e7c783;font-weight:600}
+.receipt-printer-light{width:5px;height:5px;border-radius:50%;background:#dcb567;box-shadow:0 0 8px #e2b55588}
+#cart-dialog .receipt-printer .icon-button{margin-left:auto;width:38px;height:38px;min-height:38px;padding:9px;border:1px solid #ddbd7855;border-radius:50%;background:transparent;color:#f2dfb6}
+#cart-dialog .receipt-printer .icon-button svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.6}
+#cart-dialog .receipt-window{position:relative;margin:-2px 20px 0;max-height:calc(100dvh - 112px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#a48a60 transparent;padding-bottom:20px;filter:drop-shadow(0 15px 18px #130a0738)}
+#cart-dialog .receipt-paper{position:relative;padding:30px 28px 36px;background:linear-gradient(90deg,#eee0c6,#fcf3df 5%,#fcf3df 95%,#eddfc5);color:#3d2c22;isolation:isolate}
+#cart-dialog .receipt-paper::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.15;z-index:-1;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23816b47' opacity='.3' filter='url(%23n)' d='M0 0h160v160H0z'/%3E%3C/svg%3E")}
+#cart-dialog .dialog-head{margin:0;padding:0 0 22px;border-bottom:1px dashed #a088645c}
+#cart-dialog #cart-title{font-size:clamp(26px,4vw,36px);line-height:1.15;color:#3d2c22;margin:0}
+#cart-dialog #cart-body .cart-item{padding:22px 0;border-bottom:1px dashed #a088645c}
+#cart-dialog #cart-body .cart-item h3{font-size:22px;line-height:1.3;margin:0 0 8px;color:#3d2c22}
+#cart-dialog #cart-body .cart-item p{font-size:14px;line-height:1.6;color:#79654f}
+#cart-dialog #cart-body .cart-item strong{font-size:18px;font-variant-numeric:tabular-nums;color:#3d2c22}
+#cart-dialog .cart-total{margin:0;padding:24px 0 16px;font-size:24px;border:0;color:#3d2c22;font-variant-numeric:tabular-nums}
+#cart-dialog .cart-explain{font-size:13px;line-height:1.6;color:#79654f}
+#cart-dialog .cart-checkout{width:100%;margin-top:14px;min-height:52px;border-radius:999px;background:#493625;color:#f6e5be;border:1px solid #aa8749;box-shadow:inset 0 1px #d7bb7730}
+.receipt-paper-end{position:absolute;left:0;right:0;bottom:-9px;height:10px;background:linear-gradient(135deg,#fcf3df 25%,transparent 25%) -5px 0/10px 10px,linear-gradient(225deg,#fcf3df 25%,transparent 25%) -5px 0/10px 10px}
+@starting-style{#cart-dialog[open]::backdrop{background:rgb(22 16 12 / 0)}}
+@media(max-width:480px){#cart-dialog .receipt-window{margin-left:10px;margin-right:10px}#cart-dialog .receipt-paper{padding:25px 18px 30px}#cart-dialog #cart-body .cart-item h3{font-size:19px}#cart-dialog #cart-body .cart-item strong{font-size:16px}#cart-dialog .receipt-printer{border-radius:16px 16px 11px 11px}}
+@media(max-width:350px){#cart-dialog .receipt-paper{padding-left:12px;padding-right:12px}#cart-dialog #cart-body .cart-item{gap:8px}#cart-dialog #cart-body .cart-item h3{font-size:17px}#cart-dialog #cart-body .remove{font-size:12px;padding:7px 9px}}
+@media(prefers-reduced-motion:reduce){#cart-dialog::backdrop{transition-duration:.1s}}
+/* v58.1 — moulded thermal-printer housing and printing status LED. */
+#cart-dialog .receipt-printer{background:linear-gradient(180deg,#fcfcfa 0%,#e9e9e5 58%,#d1d2ce 100%);border:1px solid #aeb0a9;border-radius:15px 15px 12px 12px;box-shadow:inset 0 2px 2px #ffffff, inset 0 -2px 3px #8e918860,0 5px 12px #120e0a40;padding-left:22px;padding-bottom:22px;min-height:76px}
+#cart-dialog .receipt-printer::after{height:7px;bottom:10px;left:19px;right:19px;background:linear-gradient(#111511,#373b34);border:1px solid #93988d;border-bottom-color:#fff;box-shadow:inset 0 2px 3px #0009,0 1px 1px #fff}
+#cart-dialog .receipt-printer-brand{color:#71766c;font-size:10px;letter-spacing:.19em;text-shadow:0 1px #fff}
+#cart-dialog .receipt-printer-light{position:relative;margin-left:auto;width:8px;height:8px;background:#70a56a;box-shadow:inset 0 1px 2px #fff8,0 0 5px #75ba6d60;border:1px solid #65835a}
+#cart-dialog[data-printing=true] .receipt-printer-light{background:#cf6255;border-color:#a84d43;box-shadow:inset 0 1px 2px #fff8,0 0 7px #d9655460}
+#cart-dialog[data-printing=true] .receipt-printer-light::after{content:"";position:absolute;inset:-3px;border-radius:50%;background:#e65a4855;animation:receipt-led .65s ease-in-out infinite alternate}
+#cart-dialog .receipt-printer .icon-button{margin-left:8px;width:36px;height:36px;background:linear-gradient(#f5f5f2,#dcddd7);color:#646b60;border:1px solid #afb3a6;box-shadow:inset 0 1px #fff,0 1px 2px #39432c17}
+#cart-dialog .receipt-printer .icon-button:focus-visible{outline:2px solid #8a652c;outline-offset:3px}
+@keyframes receipt-led{from{opacity:.25}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){#cart-dialog .receipt-printer-light::after{animation:none}}

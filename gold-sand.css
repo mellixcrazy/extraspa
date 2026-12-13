@@ -1,0 +1,20 @@
+/* Warm gold grains stay around the picture, clear of copy and controls. */
+.gold-sand-field{position:fixed;z-index:8;pointer-events:none;opacity:0;transition:opacity 300ms var(--ease-out);contain:strict}
+.gold-sand-field.is-active{opacity:1}
+.source-card .program-photo,.program-card .program-photo{transition:box-shadow var(--motion-ui) var(--ease-out)}
+@media(hover:hover) and (pointer:fine){
+ .source-card.has-gold-sand .program-photo,.program-card.has-gold-sand .program-photo{box-shadow:0 0 22px 3px #d7b16b38,0 7px 30px #a77d332c}
+ .source-card:hover .program-photo img,.program-card:hover .program-photo img{transform:scale(1.035)}
+}
+.source-card:focus-within .program-photo,.program-card:focus-within .program-photo{outline:1px solid #b9872f;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.gold-sand-field{display:none}.source-card .program-photo,.program-card .program-photo{transition:none}.source-card:hover .program-photo img,.program-card:hover .program-photo img{transform:none}}
+/* Fade out fully before relocating to the next photograph. */
+.gold-sand-field{transition:opacity 150ms ease}
+
+@media(max-width:1199px) and (hover:none) and (pointer:coarse){
+ .source-product .detail-layout>img.has-gold-sand{box-shadow:0 0 22px 3px #d7b16b38,0 7px 30px #a77d332c}
+}
+
+/* Local canvas shares the photograph's document coordinates; scrolling moves both natively. */
+.source-product .detail-layout{position:relative}
+.gold-sand-field.service-sand-field{position:absolute;transition:none}

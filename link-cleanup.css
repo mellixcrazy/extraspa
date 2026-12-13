@@ -1,0 +1,21 @@
+/* Remove decorative underlines; retain field borders, focus rings and price strikes. */
+html body a,html body a:hover,html body a:focus-visible{text-decoration:none}
+html body .text-link{border-bottom:0}
+html body .program-bottom{border-top:0;padding-top:0}
+html body .program-bottom>a{white-space:nowrap;gap:7px;flex-shrink:0}
+html body .program-bottom>a .program-down{display:inline-flex;width:18px;height:18px;flex-shrink:0}
+html body .program-bottom>a .program-down svg{width:18px;height:18px;stroke-width:1.7}
+@media(hover:hover) and (pointer:fine){html body .program-bottom>a:hover .program-down{transform:translateY(2px)}}
+html body .program-bottom .program-down{transition:transform 180ms ease-out}
+@media(max-width:380px){html body .program-bottom{flex-wrap:wrap}html body .program-bottom>strong{margin-right:auto}html body .program-bottom>a{margin-left:0;font-size:13px}}
+@media(prefers-reduced-motion:reduce){html body .program-bottom .program-down{transition:none;transform:none!important}}
+/* Certificate utility links: quiet movement without decorative underlines. */
+html body .certificate-information .source-home-links a{display:inline-block;text-decoration:none!important;border-bottom:0;background-image:none;transition:color 220ms ease,transform 220ms cubic-bezier(.23,1,.32,1)}
+@media(hover:hover) and (pointer:fine){html body .certificate-information .source-home-links a:hover{color:#9a7134;transform:translateY(-2px)}}
+html body .certificate-information .source-home-links a:focus-visible{outline:2px solid #b48b45;outline-offset:5px;border-radius:3px}
+@media(prefers-reduced-motion:reduce){html body .certificate-information .source-home-links a{transition:none}html body .certificate-information .source-home-links a:hover{transform:none}}
+/* Shared micro-interaction for small text links, without affecting whole cards/buttons. */
+html body a:not(.btn):not(.top-action):not(.spa-side-link):not(.program-photo):not(.source-card-photo):not(.certificate-kind):not(.contact-orb):not(.brand):not(.spa-side-brand):not(.footer-brand){text-decoration:none!important}
+html body :is(.text-link,.source-links a,.source-toc a,.source-provenance a,.source-home-links a,.program-bottom>a,.source-card-bottom>a,.breadcrumbs a,.breadcrumb a,.footer-contact a,.footer-bottom a,.source-text a,.source-description a,.source-note a){display:inline-flex;align-items:center;text-decoration:none!important;border-bottom:0!important;transition:color 220ms ease,transform 220ms cubic-bezier(.23,1,.32,1)}
+@media(hover:hover) and (pointer:fine){html body :is(.text-link,.source-links a,.source-toc a,.source-provenance a,.source-home-links a,.program-bottom>a,.source-card-bottom>a,.breadcrumbs a,.breadcrumb a,.footer-contact a,.footer-bottom a,.source-text a,.source-description a,.source-note a):hover{color:#9a7134;transform:translateY(-2px)}html[data-palette=noir] body :is(.text-link,.source-links a,.source-toc a,.source-provenance a,.source-home-links a,.program-bottom>a,.source-card-bottom>a,.breadcrumbs a,.breadcrumb a,.source-text a,.source-description a,.source-note a):hover,html body :is(.footer-contact a,.footer-bottom a):hover{color:#e7c580}}
+@media(prefers-reduced-motion:reduce){html body :is(.text-link,.source-links a,.source-toc a,.source-provenance a,.source-home-links a,.program-bottom>a,.source-card-bottom>a,.breadcrumbs a,.breadcrumb a,.footer-contact a,.footer-bottom a,.source-text a,.source-description a,.source-note a){transition:none;transform:none!important}}

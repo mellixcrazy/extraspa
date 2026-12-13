@@ -1,0 +1,33 @@
+.cart-flight{position:fixed;inset:auto;margin:0;width:80px;height:80px;padding:0;border:1px solid #e0bd70;border-radius:20px;overflow:hidden;pointer-events:none;background:#e9d6b4;color:#a37625;box-shadow:0 8px 26px #38251540;display:grid;place-items:center;font-size:36px;z-index:1000}
+.cart-flight img{width:100%;height:100%;object-fit:cover}.cart-flight svg{width:62px;height:62px}
+/* Stable, reversible hover feedback replaces the swinging icon. */
+.header .bag .bag-mark{transition:transform 240ms var(--ease-out)}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ html .header .bag:hover .bag-mark{animation:none;transform:translateY(-2px)}
+}
+@media(prefers-reduced-motion:reduce){.header .bag .bag-mark{transition:none}}
+
+#cart-body .cart-item{grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:14px}
+#cart-body .cart-item>div:first-child{min-width:0;overflow-wrap:anywhere}
+#cart-body .cart-item-actions{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+#cart-body .cart-item-actions strong{white-space:nowrap}
+#cart-body .remove{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:9px 13px;border:1px solid #a638344d;border-radius:999px;background:#a6383410;color:#a42d28;text-decoration:none;font:600 13px/1.4 var(--sans)}
+#cart-body .remove:hover{background:#a6383420;border-color:#a42d28}
+#cart-body .remove:focus-visible{outline:2px solid #a42d28;outline-offset:3px}
+@media(max-width:380px){#cart-body .cart-item{gap:10px}#cart-body .remove{padding:8px;font-size:12px}}
+/* More visible basket; flex layout naturally moves the action pills left. */
+html .header .top-utilities .bag{min-width:54px;width:54px;height:54px}
+html .header .bag-mark svg{width:29px;height:29px}
+@media(min-width:1200px){html .header .top-primary{margin-right:6px}}
+@media(max-width:599px){html .header .top-utilities .bag{min-width:44px;width:44px;height:44px}html .header .bag-mark svg{width:26px;height:26px}}
+
+/* Let a rapid second tap add another item without zooming the page.
+   Native scrolling and pinch zoom remain available. */
+button:is([data-add-program],[data-source-add]){touch-action:manipulation}
+
+.header .bag::after{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;border:1px solid #e6bf74;box-shadow:0 0 10px #edc77f55,0 0 24px #d9a53930;opacity:0;transition:opacity 560ms ease-in-out}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .header .bag:hover::after{opacity:.45;transition-duration:280ms}
+}
+.header .bag.cart-confirmed::after{opacity:.85;transition-duration:280ms}
+@media(prefers-reduced-motion:reduce){.header .bag::after{transition:none}}

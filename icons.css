@@ -1,0 +1,54 @@
+/* Lucide + Motion: one coherent icon family, with feedback on interaction. */
+[data-live-icon]{overflow:visible;stroke-width:1.6}.icon-part{transform-box:view-box;transform-origin:12px 7px}.venue-action{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:54px;padding:14px 20px;border:1px solid var(--legacy-a5af9b,#a5af9b);border-radius:999px;color:var(--ink);background:var(--legacy-e8ebdf,#e8ebdf);text-decoration:none;font:600 16px/1.35 var(--sans);transition:background var(--motion-fast) var(--ease-out),border-color var(--motion-fast) var(--ease-out),transform var(--motion-fast) var(--ease-out)}.venue-action-icon,.venue-action-arrow{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}.venue-action .ui-icon{width:23px;height:23px}.venue-action-arrow{margin-left:12px}.venue-action-arrow svg{width:20px!important;height:20px!important;transition:transform var(--motion-ui) var(--ease-out)}.venue-action:focus-visible,.choice:focus-visible,.bag:focus-visible{outline:3px solid var(--legacy-718466,#718466);outline-offset:4px}.venue-action:active{transform:scale(.98)}
+.header .bag{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:10px 14px;min-height:48px;min-width:48px;border:1px solid var(--legacy-a8b09b,#a8b09b);border-radius:999px;background:transparent;font:600 14px/1 var(--sans);white-space:nowrap;transition:background var(--motion-fast) var(--ease-out),border-color var(--motion-fast) var(--ease-out)}.bag .bag-mark{flex-shrink:0}.bag .bag-mark svg{width:24px;height:24px}.bag #cart-count{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 5px;border-radius:50%;font-size:12px;font-weight:600;background:var(--legacy-e1e7d7,#e1e7d7);color:var(--ink)}
+.choice-row{gap:14px;align-items:stretch}.certificate-form .choice{position:relative;display:flex;flex-direction:column;align-items:stretch;padding:22px;min-height:196px;gap:0;border:1px solid var(--legacy-b7beae,#b7beae);border-radius:14px;background:var(--legacy-f8f5ef,#f8f5ef);box-shadow:none;color:var(--ink);transition:background var(--motion-fast) var(--ease-out),border-color var(--motion-fast) var(--ease-out);isolation:isolate}.certificate-form .choice[aria-pressed=true]{border-color:var(--legacy-4a6043,#4a6043);background:var(--legacy-e8eddf,#e8eddf);box-shadow:none}.certificate-form .choice span{margin:0;color:inherit}.choice .choice-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px!important}.choice .choice-icon{display:flex;align-items:center;justify-content:center;width:48px;height:48px;background:var(--legacy-ebece3,#ebece3);border-radius:12px}.choice[aria-pressed=true] .choice-icon{background:var(--legacy-d9e2cb,#d9e2cb)}.choice .choice-icon .ui-icon{float:none;display:block;width:28px;height:28px;margin:0}.choice .choice-state{display:flex;align-items:center;justify-content:center;width:22px;height:22px;border:1.5px solid var(--legacy-a5af9b,#a5af9b);border-radius:50%;background:transparent}.choice .choice-state svg{opacity:0;width:14px;height:14px;margin:0;stroke-width:2;transition:opacity var(--motion-fast) var(--ease-out)}.choice[aria-pressed=true] .choice-state{border-color:var(--legacy-3c5135,#3c5135);background:var(--legacy-3c5135,#3c5135);color:var(--legacy-f8f5ef,#f8f5ef)}.choice[aria-pressed=true] .choice-state svg{opacity:1}.choice .choice-title{font:600 18px/1.4 var(--sans)}.choice .choice-description{font:400 15px/1.5 var(--sans);color:var(--muted)!important;margin-top:8px!important;max-width:24ch}
+@media(hover:hover) and (pointer:fine){.venue-action:hover{background:var(--legacy-dce4cf,#dce4cf);border-color:var(--legacy-77896a,#77896a)}.venue-action:hover .venue-action-arrow svg{transform:translateX(3px)}.header .bag:hover{background:var(--legacy-e8eddf,#e8eddf);border-color:var(--legacy-77896a,#77896a)}.certificate-form .choice:hover{border-color:var(--legacy-77896a,#77896a);background:var(--legacy-eef1e7,#eef1e7)}}
+@media(max-width:1200px){.bag-label{display:none}.header .bag{padding:9px 10px;gap:6px}.header-actions{gap:8px}}
+@media(max-width:600px){.header .bag{min-height:44px;padding:8px 9px;gap:5px}.bag .bag-mark svg{width:22px;height:22px}.bag #cart-count{min-width:20px;height:20px;font-size:11px}.choice-row{gap:10px}.certificate-form .choice{padding:17px 14px;min-height:195px;border-radius:12px}.choice .choice-icon{width:42px;height:42px;border-radius:10px}.choice .choice-icon .ui-icon{width:26px;height:26px}.choice .choice-top{margin-bottom:18px!important}.choice .choice-title{font-size:16px}.choice .choice-description{font-size:14px}.venue-action{min-height:52px;padding:13px 18px}.venue-action-arrow{margin-left:8px}}
+@media(max-width:360px){.header .bag{border-color:transparent;padding:7px 3px;gap:3px}.certificate-form .choice{padding:15px 11px}.choice .choice-title{font-size:15px}.choice .choice-description{font-size:14px}.choice .choice-icon{width:38px;height:38px}.choice .choice-state{width:19px;height:19px}}
+@media(prefers-reduced-motion:reduce){.icon-part{transform:none!important}.venue-action:hover .venue-action-arrow svg{transform:none}.venue-action:active{transform:none}}
+
+/* Site-wide Lucide grammar: rounded strokes and brief, purposeful feedback. */
+[data-ui-icon]{display:inline-flex;align-items:center;justify-content:center;flex:none;line-height:0;vertical-align:middle}
+[data-ui-icon]>.ui-icon{width:20px;height:20px}
+.ui-icon{stroke-linecap:round;stroke-linejoin:round}
+.ui-icon[data-icon],.icon-part{transition:transform var(--motion-ui) var(--ease-out);transform-box:view-box;transform-origin:center}
+.icon-part{transform-origin:12px 7px}
+.direction-icon>.ui-icon{width:100%;height:100%}
+.builder-choice{position:relative}
+.builder-choice>.ui-icon{float:right;width:24px;height:24px;margin:0 0 10px 12px}
+.builder-choice>strong{display:block;padding-right:32px}
+
+.remove{display:inline-flex;align-items:center;gap:7px}.remove>.ui-icon{width:16px;height:16px}
+[data-builder-back],[data-quiz-back],[data-source-add]{display:inline-flex;align-items:center;justify-content:center;gap:10px}
+[data-builder-next]>.ui-icon{margin-left:8px}
+.card-turn [data-icon=flip]{width:22px;height:22px;transform:perspective(80px) rotateY(0deg);transition:transform 420ms var(--ease-out)}
+.card-turn[aria-pressed=true] [data-icon=flip]{transform:perspective(80px) rotateY(180deg)}
+@media(hover:hover) and (pointer:fine){
+ a:hover .ui-icon[data-icon=arrow-up-right]{transform:translate(2px,-2px)}
+ :is(button,a):hover .ui-icon[data-icon=arrow-right]{transform:translateX(3px)}
+ :is(button,a):hover .ui-icon[data-icon=arrow-left]{transform:translateX(-3px)}
+ .card-turn:hover [data-icon=flip]{transform:perspective(80px) rotateY(35deg)}
+ .card-turn[aria-pressed=true]:hover [data-icon=flip]{transform:perspective(80px) rotateY(215deg)}
+ :is(button,a):hover [data-live-icon=mail] .icon-part{transform:translateY(-1px) rotate(-5deg)}
+ :is(button,a):hover [data-live-icon=gift] .icon-part{transform:translateY(-2px)}
+ .bag:hover [data-live-icon=bag] .icon-part{transform:translateY(-1.5px)}
+ .venue-action:hover [data-live-icon=images] .icon-part{transform:translate(1px,-1px)}
+ :is(button,a):hover .ui-icon[data-icon=close]{transform:rotate(90deg)}
+
+ .quick-add:hover>.ui-icon:not(.lucide-check){transform:rotate(90deg)}
+}
+.quick-add>.ui-icon{transition:transform var(--motion-ui) var(--ease-out)}
+:is(button,a):active .ui-icon[data-icon]{transform:scale(.92)}
+@media(prefers-reduced-motion:reduce){.ui-icon,.icon-part{animation:none!important;transition:none!important;transform:none!important}}
+html[data-input=keyboard] .ui-icon,html[data-input=keyboard] .icon-part{transition:none}
+/* Semantic arrow glyph owns its movement, rather than its layout slot. */
+span.direction-icon{transform:none!important;transition:none}
+[data-live-icon]{stroke-width:1.75}
+@media(hover:hover) and (pointer:fine){
+ :is(button,a):hover .ui-icon[data-icon=plus]{transform:rotate(90deg)}
+ :is(button,a):hover .ui-icon[data-icon=trash]{transform:rotate(-6deg)}
+ :is(button,a):hover .ui-icon[data-icon=phone]{transform:rotate(-8deg)}
+ :is(button,a):hover .ui-icon[data-icon=calendar],:is(button,a):hover .ui-icon[data-icon=pin]{transform:translateY(-1px)}
+ :is(button,a):hover .ui-icon[data-icon=send]{transform:translate(2px,-2px)}
+}

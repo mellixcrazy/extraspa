@@ -1,0 +1,41 @@
+/* Persistent contact and purchase actions; scoped colours survive every palette. */
+:root{--contact-bar-height:102px}
+html{scroll-padding-top:calc(var(--contact-bar-height) + 20px)}
+html body .header{position:sticky;top:0;z-index:40;box-sizing:border-box;height:auto;min-height:var(--contact-bar-height);max-width:none;margin:0;padding:18px clamp(18px,2.5vw,40px);gap:16px;background:#30251ef5;border-bottom:1px solid #c6a46552;box-shadow:0 8px 28px #291a1514;color:#f7ead7}
+html .header .header-actions{display:flex;width:100%;align-items:center;justify-content:space-between;gap:18px;margin:0}
+.top-contact{display:flex;align-items:center;gap:18px;flex-shrink:0}
+html .header a.header-phone{display:flex;align-items:center;gap:10px;color:#f7ead7;font-size:16px;font-weight:500;line-height:1.3;white-space:nowrap;text-decoration:none}
+.header-phone small{display:block;margin-top:5px;color:#cfbea4;font-size:10px;font-weight:400;letter-spacing:.035em}
+.header-phone>[data-ui-icon]{color:#e9c879;display:grid;place-items:center}
+.top-social{display:flex;gap:8px}.contact-orb{display:grid;place-items:center;flex:none;width:42px;height:42px;border:1px solid #caa76c66;border-radius:50%;background:#e4bd6910}
+html .header .contact-orb:is(:link,:visited,:hover,:active){color:#efcf89;text-decoration:none}
+.contact-orb svg{width:23px;height:23px;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.top-primary{display:flex;gap:12px;margin-left:auto}.top-action{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:12px 20px;border:1px solid #c3a06680;border-radius:16px;white-space:nowrap;font-size:14px;font-weight:600;text-decoration:none}
+html .header a.top-book:is(:link,:visited,:hover,:active){background:#edcf91;color:#33251b;border-color:#f2d99f}
+html .header a.top-certificate:is(:link,:visited,:hover,:active){background:#4b3b2c;color:#f9e4b7;border-color:#c3a06680}
+.top-action [data-ui-icon]{display:grid;place-items:center}.top-action:before{content:'';position:absolute;inset:-60% -30%;z-index:-1;background:linear-gradient(110deg,transparent 35%,#fff5d94a 49%,transparent 63%);transform:translateX(-85%);opacity:0;pointer-events:none}
+.top-utilities{display:flex;gap:4px;align-items:center}.header .top-utilities .icon-button{color:#f7dfac;width:44px;height:44px;flex:none}.top-messengers{display:none;position:relative}.top-messengers summary{display:grid;place-items:center;width:40px;height:40px;border:1px solid #bfa06a66;border-radius:50%;color:#efcf89;cursor:pointer;list-style:none}.top-messengers summary::-webkit-details-marker{display:none}.top-messenger-panel{position:absolute;top:50px;right:0;display:flex;gap:10px;background:#35291f;padding:14px;border:1px solid #caa76c66;border-radius:18px;box-shadow:0 16px 32px #20160e33}
+.header :is(a,button,summary):focus-visible{outline:2px solid #ffdf95;outline-offset:4px}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.header :is(.contact-orb,.top-action,.header-phone svg){transition:transform var(--motion-ui) var(--ease-out),box-shadow var(--motion-ui) var(--ease-out),border-color var(--motion-ui) var(--ease-out)}.top-action:hover{transform:translateY(-2px);box-shadow:0 7px 18px #160e072b}.top-action:before{transition:transform 600ms var(--ease-out),opacity var(--motion-ui) var(--ease-out)}.top-action:hover:before{opacity:1;transform:translateX(60%)}.contact-orb:hover{transform:translateY(-2px);border-color:#efd08d;box-shadow:0 0 16px #e9bd6420}.contact-orb svg{transition:transform var(--motion-ui) var(--ease-out)}.contact-orb:hover svg{transform:rotate(-8deg) scale(1.06)}.header-phone:hover svg{transform:rotate(-12deg)}.top-action:active{transform:translateY(0)}}
+@media(min-width:1200px) and (max-width:1450px){html .header .header-actions{gap:12px}.top-contact{gap:12px}.top-social{gap:5px}.contact-orb{width:36px;height:36px}.top-action{padding:12px 13px;gap:8px;font-size:13px}.top-primary{gap:8px}}
+@media(max-width:1199px){:root{--contact-bar-height:152px}html body .header>.brand{display:none}html body .header{padding:14px 24px}html .header .header-actions{display:grid;grid-template-columns:1fr auto;gap:12px}.top-contact{grid-column:1;grid-row:1}.top-utilities{grid-column:2;grid-row:1}.top-primary{grid-column:1/-1;grid-row:2;width:100%;margin:0}.top-action{flex:1;min-height:50px}.top-social{gap:8px}}
+@media(max-width:599px){:root{--contact-bar-height:146px}html body .header{padding:12px 16px}html .header .header-actions{gap:10px}.top-contact{gap:10px}.top-social{display:none}.top-messengers{display:block}html .header a.header-phone{font-size:14px;gap:7px}.header-phone small{font-size:9px}.header-phone>[data-ui-icon]{display:none}.top-utilities{gap:0}.header .top-utilities .icon-button{width:36px;height:40px}.top-primary{gap:8px}.top-action{font-size:12px;padding:10px 9px;gap:7px;border-radius:13px;min-height:50px}.top-action [data-ui-icon]>.ui-icon{width:18px;height:18px}.top-action.top-certificate [data-ui-icon]>.ui-icon{width:22px;height:22px}}
+@media(prefers-reduced-motion:reduce){.header *,.header *:before{animation:none!important;transition:none!important}}
+/* Reset general disclosure/cart styles inside the compact header. */
+html body .header{background:#30251e}
+html .header .top-messengers{margin:0;padding:0;border:0;background:none;min-height:0}
+html .header .top-messengers summary{margin:0;padding:0;min-height:40px;box-sizing:border-box}
+html .header .top-messengers summary:after{display:none}
+html .header .top-utilities .bag{position:relative;display:grid;place-items:center;min-width:44px;width:44px;height:44px;padding:0;border:1px solid #caa76c66;border-radius:50%;background:transparent}
+html .header .bag-label{display:none}
+html .header .bag-mark{display:grid;place-items:center}
+html .header #cart-count{position:absolute;top:-4px;right:-5px;display:grid;place-items:center;min-width:18px;height:18px;padding:0 3px;border-radius:10px;background:#e9ce96;color:#30251e;font-size:10px;line-height:1}
+@media(max-width:599px){:root{--contact-bar-height:126px}html .header .top-utilities .bag{min-width:36px;width:36px;height:36px}.top-messengers .top-messenger-panel{right:-75px}}
+@media(max-width:599px){:root{--contact-bar-height:130px}}
+@media(min-width:801px){html .builder-preview{top:calc(var(--contact-bar-height) + 24px)}}
+html .gift-stage{top:var(--contact-bar-height);height:calc(100svh - var(--contact-bar-height));min-height:min(620px,calc(100svh - var(--contact-bar-height)))}
+
+/* Original source silhouettes, including MAX; no hand-drawn substitutes. */
+html .header .contact-orb{border:0;background:transparent;box-shadow:none}
+html .header .contact-orb .source-messenger-icon{display:block;width:100%;height:100%;stroke:none;clip-path:circle(49% at 50% 50%)}
+html .header .contact-orb .source-messenger-icon path{stroke:none;fill:#86b6cb}

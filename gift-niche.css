@@ -1,0 +1,193 @@
+/* The home showcase shares the builder's card, but has its own lighting and motion. */
+.gift-niche {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  margin-inline: calc(-1 * clamp(6px, 1vw, 16px));
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: clamp(20px, 3vw, 38px);
+  background:
+    radial-gradient(ellipse at 19% 74%, #503525 0%, transparent 63%),
+    linear-gradient(126deg, #3c291f, #2e211a 56%, #271a14);
+  color: #f6eddf;
+}
+html[data-palette] .gift-niche .gift-art {
+  --plinth-floor: 17%;
+  --plinth-height: clamp(25px, 3.2vw, 44px);
+  --card-air: clamp(25px, 3vw, 36px);
+  min-height: clamp(422px, 36vw + 32px, 572px);
+  background: transparent;
+  overflow: visible;
+}
+.gift-niche .gift-art::after { content: none; }
+.gift-niche-light {
+  position: absolute;
+  inset: 0 -9% 0 -7%;
+  pointer-events: none;
+  /* Warm key light from above and reflected light near the floor. */
+  background:
+    radial-gradient(ellipse at 35% -9%, #ffe5ba9c 0%, #e6b58164 22%, #b4794538 43%, transparent 68%),
+    radial-gradient(ellipse 56% 26% at 46% 78%, #edb87961, #bd87502e 54%, transparent 100%);
+}
+.gift-niche-light::before,
+.gift-niche-light::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.gift-niche-light::before {
+  /* A broad, soft reflection travels behind the card as it settles. */
+  background: radial-gradient(ellipse 35% 48% at 37% 50%, #ffdcad88, #d4a16a3e 48%, transparent 100%);
+  transform: translate(7%, -13%) rotate(-16deg);
+  opacity: .67;
+}
+.gift-niche-light::after {
+  background: radial-gradient(ellipse 43% 18% at 46% 86%, #18100c6b, transparent 100%);
+}
+/* The ripple surface sits between the niche lighting and the real card. */
+.gift-niche .gift-art .gift-niche-water {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 1;
+  mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+  pointer-events: none;
+}
+.gift-niche .gift-card { touch-action: pan-y pinch-zoom; }
+.gift-niche-plinth {
+  --profile: clamp(18px, 2.45vw, 34px);
+  --curve: calc(var(--profile) * .29);
+  position: absolute;
+  inset: auto 14% calc(var(--plinth-floor) + var(--plinth-height) - var(--profile));
+  height: var(--profile);
+  border-radius: 50% / var(--curve);
+  pointer-events: none;
+  /* A satin bronze sidewall, lit by the same source as the certificate. */
+  background:
+    linear-gradient(180deg, #38231800 47%, #33201563),
+    linear-gradient(100deg, #93694a, #bb936b 23%, #97704e 63%, #674731 92%, #553823);
+  box-shadow: 0 4px 5px -2px #1a100b8c, 0 12px 21px -5px #1b110b85;
+}
+.gift-niche-plinth::before, .gift-niche-plinth::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+}
+.gift-niche-plinth::before {
+  inset: 0 0 auto;
+  height: calc(var(--curve) * 2);
+  background:
+    radial-gradient(ellipse 58% 160% at 24% -48%, #f4dab09c, transparent 97%),
+    radial-gradient(ellipse 55% 100% at 68% 113%, #6c482c42, transparent 95%),
+    radial-gradient(ellipse 36% 120% at 64% -29%, #82573921, transparent 90%),
+    linear-gradient(106deg, #bf976c, #d1ad82 37%, #b48c62 73%, #936b49);
+  box-shadow: inset 0 1px 1px #f8dfb480, inset 0 -1px 1px #fff0cc32;
+}
+.gift-niche-plinth::after {
+  inset: 1px 14% auto;
+  height: calc(var(--curve) * 1.8);
+  translate: var(--plinth-shadow-shift, 0%);
+  scale: var(--plinth-shadow-width, 1) 1;
+  opacity: var(--plinth-shadow-opacity, .68);
+  background: radial-gradient(ellipse 50% 46% at 56% 48%, #4b2f1d99, #63412741 53%, transparent 100%);
+}
+.gift-niche .gift-drift { position: absolute; bottom: calc(var(--plinth-floor) + var(--plinth-height) + var(--card-air)); z-index: 2; translate: 0 0; }
+.gift-niche .gift-card { width: min(73%, 410px); }
+.gift-niche .gift-card .gift-front { justify-content: center; align-items: center; gap: 4%; padding: 5%; }
+.gift-niche .gift-card .gift-front .gift-brand { width: 31%; height: auto; max-width: 123px; aspect-ratio: 1; align-self: center; margin: 0; padding: 0; }
+.gift-niche .gift-card .gift-front #preview-value { font-size: clamp(24px, 3.3vw, 44px); line-height: 1; }
+.gift-niche .card-turn {
+  left: 50%; right: auto; bottom: 5%; translate: -50% 0;
+  min-height: 44px; padding: 8px 18px; white-space: nowrap;
+}
+.gift-niche .card-turn:focus-visible { outline-color: #ffe5a9; }
+.gift-niche .gift-copy { z-index: 3; padding: clamp(24px, 4vw, 58px) clamp(16px, 3.2vw, 54px) clamp(24px, 4vw, 58px) clamp(12px, 2.4vw, 38px); }
+.gift-niche-price { white-space: nowrap; }
+.gift-niche .gift-copy h2 { font-size: clamp(32px, 4.1vw, 62px); line-height: 1.08; text-wrap: balance; }
+html[data-palette] .gift-niche .gift-copy .small { color: #f0dfc7; font-size: 14px; line-height: 1.55; }
+.gift-niche .gift-copy .btn {
+  width: fit-content; max-width: 100%; min-height: 50px; padding: 12px 24px;
+  position: relative; isolation: isolate; overflow: hidden; text-align: center;
+  border: 1px solid #ead09b; border-radius: 999px;
+  background: linear-gradient(115deg,#cba765,#f1d8a0 48%,#d7b375);
+  color: #17110c; box-shadow: inset 0 1px 0 #fff3cf, 0 8px 24px #160e0830;
+  margin-top: 24px;
+}
+.gift-niche .gift-copy .btn:is(:hover, :focus-visible, :active) { color: #17110c; }
+.gift-niche .gift-copy .btn:focus-visible { outline: 2px solid #fff1c8; outline-offset: 4px; }
+@media (min-width: 741px) and (max-width: 1100px) {
+  .gift-niche .gift-card { width: min(76%, 340px); }
+}
+@media (max-width: 740px) {
+  .gift-niche { grid-template-columns: minmax(0, 1fr); margin-inline: -4px; }
+  html[data-palette] .gift-niche .gift-art { --card-air: 22px; min-height: clamp(257px, 75vw + 12px, 422px); }
+  .gift-niche .gift-card { width: min(73%, 355px); }
+  .gift-niche-light { mask-image: linear-gradient(#000 69%, transparent); }
+  .gift-niche .gift-copy { align-items: center; text-align: center; padding: 8px 18px 26px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gift-niche-arrived .gift-drift { animation: niche-lift 1.05s cubic-bezier(.22,1,.36,1) both; }
+  .gift-niche-arrived .gift-niche-light::before { animation: niche-reflection 3.8s ease-in-out; }
+  .gift-niche-arrived .gift-niche-plinth::after { animation: niche-shadow 1.05s cubic-bezier(.22,1,.36,1) both; }
+  .gift-niche .gift-copy .btn::before {
+    content: ''; position: absolute; inset: 0; z-index: -1;
+    background: linear-gradient(110deg,transparent 20%,#fff8df9c 48%,transparent 75%);
+    transform: translateX(-110%); transition: transform 650ms cubic-bezier(.23,1,.32,1);
+  }
+  .gift-niche .gift-copy .btn:focus-visible::before { transform: translateX(110%); }
+  @media (hover: hover) and (pointer: fine) {
+    .gift-niche .gift-copy .btn:hover::before { transform: translateX(110%); }
+  }
+}
+@keyframes niche-lift { from { translate: 0 14px; } to { translate: 0 0; } }
+@keyframes niche-reflection {
+  0%, 100% { transform: translate(7%, -13%) rotate(-16deg); opacity: .67; }
+  46% { transform: translate(16%, -10%) rotate(-12deg); opacity: .83; }
+}
+@keyframes niche-shadow { from { transform: scaleX(.82); } to { transform: scaleX(1); } }
+
+/* Keep all certificate details within the fixed card proportions. */
+.gift-niche .gift-card { container-type: inline-size; }
+html .gift-niche .gift-card .gift-back { padding: 5cqw; gap: 2cqw; justify-content: space-between; }
+html .gift-niche .gift-card .gift-back .gift-client { font-size: clamp(8px, 3cqw, 12px); line-height: 1.2; }
+html .gift-niche .gift-card .gift-back h3 { font-size: clamp(12px, 5cqw, 20px); line-height: 1.1; margin: 2cqw 0; }
+html .gift-niche .gift-card .gift-back :is(p, small, a, span) { font-size: clamp(8px, 3cqw, 12px); line-height: 1.25; }
+html .gift-niche .gift-card .gift-back p { max-width: none; margin: 0 0 1.5cqw; }
+html .gift-niche .gift-card .gift-back .gift-client-rules { gap: 0; }
+
+/* Keep repeated taps local to the control. Pinch zoom remains available. */
+
+@media (hover: none) and (pointer: coarse) {
+  .gift-niche .card-rim { display: none; }
+}
+
+.gift-niche .gift-niche-water[hidden] { display: none; }
+.gift-niche-touch-ripples {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  --ripple-drift: 11%;
+}
+.gift-niche-touch-ripples[data-direction="left"] { --ripple-drift: -11%; }
+.gift-niche-touch-ripples span {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--plinth-floor) + var(--plinth-height) + var(--card-air));
+  width: 72%;
+  aspect-ratio: 6 / 1;
+  border-radius: 50%;
+  background: radial-gradient(ellipse closest-side,
+    transparent 79%, #26170f3b 84%, #b7835635 88%, #d3a26c72 92%, #c3915a30 96%, transparent);
+  opacity: 0;
+  animation: niche-touch-ripple 2.2s cubic-bezier(.25,.25,.38,1) both;
+}
+.gift-niche-touch-ripples span:nth-child(2) { animation-delay: 180ms; }
+.gift-niche-touch-ripples span:nth-child(3) { animation-delay: 360ms; }
+@keyframes niche-touch-ripple {
+  0% { opacity: 0; transform: translate(-50%, 45%) scale(.46, .38); }
+  28% { opacity: .68; }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--ripple-drift)), 60%) scale(1.4, 1.24); }
+}

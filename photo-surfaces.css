@@ -1,0 +1,8 @@
+/* Shared photographic material; logos and interface artwork retain their silhouettes. */
+:root{--photo-radius:20px}
+#main img:not([src*=".svg"]),#photo-dialog .photo-dialog-stage img{border-radius:var(--photo-radius)}
+#main :is(.program-photo,.source-card-photo,.venue-cover,.venue-photo,.hero-image,.catalog-image){border-radius:var(--photo-radius);overflow:hidden}
+#main .source-gallery>a{display:block;border-radius:var(--photo-radius);overflow:hidden}
+.photo-flight{border-radius:var(--photo-radius);overflow:hidden}
+.program-meta{flex-wrap:wrap;row-gap:8px}
+@media(max-width:600px){:root{--photo-radius:16px}}

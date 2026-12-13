@@ -1,0 +1,30 @@
+/* Shared controls: warm bronze, round silhouettes, restrained feedback. */
+html #main :is(.btn,.venue-action,.source-links a,.source-origin,.filter-reset,.filter-chip){border-radius:999px}
+html #main :is(.btn,.venue-action,.source-links a){min-height:48px;transition:transform 200ms cubic-bezier(.23,1,.32,1),background-color 200ms ease,border-color 200ms ease,box-shadow 200ms ease}
+html #main .btn.secondary{background:color-mix(in srgb,var(--paper) 85%,#c29b59);border:1px solid color-mix(in srgb,var(--ink) 36%,#c29b59);box-shadow:inset 0 1px 0 #fff4d940;color:var(--ink);padding:15px 24px}
+html #main :is(.btn,.venue-action,.source-links a):active{transform:translateY(1px) scale(.99)}
+html #main :is(.btn,.venue-action,.source-links a):focus-visible{outline:2px solid #a57832;outline-offset:4px}
+html #main .filter-trigger{display:flex;min-height:52px;border-radius:26px;padding:13px 20px;background:color-mix(in srgb,var(--paper) 88%,#c29b59);border-color:color-mix(in srgb,var(--ink) 36%,#c29b59)}
+html #main .filter-trigger::before{left:22px;right:22px}
+html #main .filter-native{display:none!important}
+html .filter-popover{border-radius:22px;padding:8px;background:var(--paper);box-shadow:0 16px 40px #25170f29,inset 0 1px 0 #fff4d970;max-width:calc(100vw - 24px)}
+html .filter-option{border-radius:16px;min-height:46px;padding:12px 16px}
+html .filter-option[aria-selected=true]{background:color-mix(in srgb,var(--paper) 75%,#c29b59)}
+html .filter-option:disabled{opacity:.45;cursor:not-allowed}
+html #main .filter-field{min-width:0}
+html #main :is(.review-controls,.filter-row){align-items:end}
+html #main .source-links{gap:10px;flex-wrap:wrap}
+html #main .source-links a{display:inline-flex;align-items:center;justify-content:center;padding:12px 20px;text-align:center}
+html #main :is(.icon-button,.photo-dialog-arrow,.quick-add){border-radius:50%}
+html .venue-action-icon{border:0;background:transparent;box-shadow:none;border-radius:50%}
+@media(hover:hover) and (pointer:fine){
+ html #main :is(.btn,.venue-action,.source-links a):hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 #fff4d940,0 6px 18px #53391c18}
+ html #main :is(a,button):hover .ui-icon{animation:control-icon 450ms cubic-bezier(.23,1,.32,1)}
+ html .filter-option:hover{background:color-mix(in srgb,var(--paper) 83%,#c29b59)}
+}
+@keyframes control-icon{0%{transform:translateY(0) rotate(0)}40%{transform:translateY(-2px) rotate(-7deg)}100%{transform:translateY(0) rotate(0)}}
+@media(max-width:599px){html #main :is(.btn,.venue-action){font-size:14px;padding:13px 20px;max-width:100%;white-space:normal}html .filter-option{font-size:16px}html #main .filter-trigger{font-size:16px}}
+@media(prefers-reduced-motion:reduce){html #main :is(.btn,.venue-action,.source-links a){transition:none}html #main :is(a,button):hover .ui-icon{animation:none}html #main :is(.btn,.venue-action,.source-links a):hover{transform:none}}
+
+html .header .top-action{border-radius:999px}
+html #main .ui-icon{stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}

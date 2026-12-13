@@ -1,0 +1,8 @@
+/* Same gold material and reflection as the certificate hero CTA. */
+html .header a.top-action:is(:link,:visited,:hover,:active){position:relative;isolation:isolate;overflow:hidden;border:1px solid #ead09b;border-radius:999px;background:linear-gradient(115deg,#cba765,#f1d8a0 48%,#d7b375);color:#302317;font-weight:700;box-shadow:inset 0 1px 0 #fff3cf,0 8px 24px #160e0830;transform:none;transition:transform 200ms cubic-bezier(.23,1,.32,1)}
+html .header .top-action::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 20%,#fff8df9c 48%,transparent 75%);transform:translateX(-110%);opacity:1;transition:transform 650ms cubic-bezier(.23,1,.32,1);animation:none;pointer-events:none}
+html .header a.top-action:focus-visible{outline:2px solid #fff1c8;outline-offset:5px}
+@media(hover:hover) and (pointer:fine){html .header a.top-action:hover{transform:translateY(-2px)}html .header .top-action:hover::before{transform:translateX(110%);animation:none}}
+html .header a.top-action:active{transform:translateY(1px)}
+@media(prefers-reduced-motion:reduce){html .header a.top-action,html .header .top-action::before{transition:none}html .header a.top-action:hover{transform:none}html .header .top-action:hover::before{transform:translateX(-110%)}}
+@media(forced-colors:active){html .header .top-action{border:1px solid ButtonText}html .header .top-action::before{display:none}}

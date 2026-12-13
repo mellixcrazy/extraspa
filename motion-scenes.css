@@ -1,0 +1,10 @@
+/* Extra SPA: light moves with the certificate story, never on an idle loop. */
+.gift-stage .gift-copy .gift-gold-fill{inset:-22% 0 -8%;transform:translateY(100%);transform-origin:center;background:radial-gradient(ellipse at 12% 22%,#d3a74b55,transparent 58%),linear-gradient(145deg,#7a5524,#70491f 52%,#50331c);mask-image:linear-gradient(to bottom,transparent,#000 24%);-webkit-mask-image:linear-gradient(to bottom,transparent,#000 24%)}
+.gift-stage .gift-copy .gift-gold-fill:before{left:-30%;right:-30%;top:10%;height:22%;background:radial-gradient(ellipse,#f5d99555,transparent 68%)}
+.gift-stage .gift-gold-lines{inset:0;overflow:hidden;mix-blend-mode:screen}
+.gift-stage .gift-gold-lines i{width:150%;height:55%;right:-55%;bottom:-4%;border:0;border-radius:50%;background:radial-gradient(ellipse,#dfb95422,transparent 66%);transform:rotate(-30deg)}
+.gift-stage .gift-gold-lines i+i{right:-38%;bottom:10%;background:radial-gradient(ellipse,#f6df9c1c,transparent 64%)}
+.gift-stage .gift-art{isolation:isolate}
+.gift-atmosphere{position:absolute;inset:-20%;z-index:-1;pointer-events:none;opacity:.15;background:radial-gradient(ellipse at 48% 50%,#ffedb9a6,transparent 49%),radial-gradient(ellipse at 22% 82%,#e9b94d59,transparent 52%);transform:translate(-8%,14%) scale(.85)}
+.photo-flight{box-shadow:0 16px 48px #291a1b22;contain:paint}
+@media(prefers-reduced-motion:reduce){.gift-atmosphere,.gift-stage .gift-gold-fill,.gift-stage .gift-gold-lines{display:none}}

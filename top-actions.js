@@ -1,0 +1,4 @@
+/* The compact contact picker is a native disclosure, separate from content accordions. */
+(()=>{const picker=document.querySelector('.top-messengers');if(!picker)return;document.addEventListener('pointerdown',e=>{if(picker.open&&!picker.contains(e.target))picker.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&picker.open){picker.open=false;picker.querySelector('summary').focus();e.preventDefault()}});picker.addEventListener('click',e=>{if(e.target.closest('a'))picker.open=false})})();
+/* Sticky scenes and anchor offsets follow the rendered bar, including font/rotation changes. */
+(()=>{const bar=document.querySelector('.header');if(!bar)return;let previous=0;const measure=()=>{const height=Math.ceil(bar.getBoundingClientRect().height);if(height&&height!==previous){previous=height;document.documentElement.style.setProperty('--contact-bar-height',height+'px')}};new ResizeObserver(measure).observe(bar);measure()})();
